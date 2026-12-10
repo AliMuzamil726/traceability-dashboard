@@ -10,7 +10,9 @@ import pytest
 from module_3.services import formschema as fs
 from module_3.tests.conftest import cotton_steps, hemp_steps
 
-TODAY = date(2026, 10, 21)
+# Fixtures in conftest.py are dated relative to the real today, so the
+# validation context must use the same clock or these tests rot with time.
+TODAY = date.today()
 
 
 def ctx(**over: Any) -> fs.ValidationContext:
