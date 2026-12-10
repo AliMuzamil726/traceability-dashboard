@@ -1,6 +1,10 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
+
+// findBy* queries default to a 1 s wait, which flakes when the full suite
+// renders many jsdom pages in parallel on a busy CI runner.
+configure({ asyncUtilTimeout: 5_000 });
 
 afterEach(() => {
   cleanup();
