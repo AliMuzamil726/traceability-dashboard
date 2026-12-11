@@ -1,5 +1,26 @@
 # SAWIE
 
+[![CI](https://github.com/AliMuzamil726/traceability-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/AliMuzamil726/traceability-dashboard/actions/workflows/ci.yml)
+
+![SAWiE traceability dashboard](https://raw.githubusercontent.com/AliMuzamil726/portfolio/main/assets/traceability.jpg)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    FE[React + TypeScript frontend<br/>module_1 ... module_9] -->|REST /api/v1/*| BE[Python backend<br/>module routers + services]
+    BE --> DB[(SQLite today<br/>DATABASE_URL switches to Postgres)]
+    BE --> EB[In-process event bus<br/>core/events.py]
+    EB --> BE
+    QR[Public QR trace page<br/>/trace/:code] --> BE
+```
+
+Data flows Farmer and Field (2) to Fieldbook (3) to Harvest Radar (4) to
+Deliveries (5), through Gate Reception (9), to Heap (6) to QR Tracing (7);
+the Dashboard (1) reads from all of them. Cross-module reactions go through
+the event bus, and dropdown values come from the master-list API instead of
+being hard-coded in React.
+
 Fibre-crop traceability platform. Field officers register farmers, map their fields and
 keep digital fieldbooks. Harvested crop then moves through pickup and delivery into a
 heap (cotton) or batch (hemp) at a ginner or processor, and ends as QR-tagged bales
